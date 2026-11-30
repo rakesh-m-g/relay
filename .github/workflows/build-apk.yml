@@ -37,7 +37,8 @@ jobs:
       # Logs need a GitHub sign-in to read; annotations don't, so the first errors are copied there.
       - name: Show errors as annotations
         if: failure()
-        run: grep -E "^e: |FAILED|What went wrong|Exception|error:" -A3 gradle.log 2>/dev/null | head -40 | while IFS= read -r line; do echo "::error::$line"; done
+        run: |
+          grep -E "^e: |FAILED|What went wrong|Exception|error:" -A3 gradle.log 2>/dev/null | head -40 | while IFS= read -r line; do echo "::error::$line"; done
       - uses: actions/upload-artifact@v4
         with:
           name: Relay-debug-apk
