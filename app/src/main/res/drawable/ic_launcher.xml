@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon for Android 6 and 7, which have no adaptive icons: the full green-circle logo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FF1ED760" android:pathData="M54,3a51,51 0 1 1 0,102a51,51 0 1 1 0,-102z" />
+    <path android:fillColor="#FF000000" android:pathData="M41.3,30.4L80.2,54L41.3,77.6Z" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:pathData="M19.4,36.3Q12.6,54.5 19.4,72.6" />
+</vector>

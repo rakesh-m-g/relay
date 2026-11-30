@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Android 12+ shows a system splash before the app draws. It's kept to plain ink with no
+      icon, so the entry animation (ui/Intro.kt) can draw the logo from nothing without a jump.
+    -->
+    <style name="Theme.Relay" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/relay_ink</item>
+        <item name="android:colorAccent">#1ED760</item>
+        <item name="android:windowSplashScreenBackground">@color/relay_ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

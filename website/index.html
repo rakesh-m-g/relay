@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · music and movies from your Telegram chats</title>
+<meta name="description" content="Relay is an Android app that plays the music and films stored in your Telegram chats. What it does and how to use it.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/relay-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM16 6h2v12h-2z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6zM6 6h2v12H6z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v8m-3.5-3.5L12 15l3.5-3.5" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.8-3.4M13.2 10.4C14.2 8.6 15.4 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4l4 16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5l10-2v12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7" cy="17" r="2.6" fill="currentColor"/><circle cx="17" cy="15" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 108 108"><circle cx="54" cy="54" r="51" fill="#1ED760"/><path d="M41.3 30.4L80.2 54 41.3 77.6z" fill="#000"/><path d="M19.4 36.3Q12.6 54.5 19.4 72.6" stroke="#000" stroke-width="3.8" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Relay, back to top">
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span>Relay</span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navList">
+    <span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span>
+  </button>
+  <nav aria-label="Sections">
+    <ul id="navList">
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#features">Music</a></li>
+      <li><a href="#movies">Movies</a></li>
+      <li><a href="#using">Using Relay</a></li>
+      <li><a href="#platforms">Platforms</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="headline">
+    <span class="hl-line">Your Telegram chats</span>
+    <span class="hl-line">are already a</span>
+    <span class="hl-line">music library</span>
+    <span class="hl-line">and a cinema.</span>
+  </h1>
+  <div class="hero-copy">
+    <p class="lede">Relay is an Android app for the music and films people share on Telegram. It finds the songs, films and series in the chats you choose and plays them like any music or movie app, streaming while they download.</p>
+    <p class="hero-meta">Music and Movies in one app. On Android now, with Linux, Windows and Android TV to follow.</p>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Demo: songs from a Telegram chat appear in Relay">
+    <div class="chat" id="chat">
+      <div class="chat-head">
+        <span class="chat-avatar" aria-hidden="true">RT</span>
+        <div><strong>Road trip tapes</strong><span>group · 14 members</span></div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg text">for the drive tomorrow 🎧</div>
+      </div>
+      <p class="chat-hint" id="chatHint">Tap a song in the chat to play it in Relay.</p>
+    </div>
+
+    <svg class="relay-arc" viewBox="0 0 120 400" aria-hidden="true" preserveAspectRatio="none">
+      <path d="M10 30 Q110 200 10 370"/>
+    </svg>
+
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="scr scr-chatpage is-on">
+          <div class="cp-head">
+            <span class="cp-cover">RT</span>
+            <div>
+              <small>Chat</small>
+              <b>Road trip tapes</b>
+              <span id="cpCount">Looking for songs…</span>
+            </div>
+          </div>
+          <div class="cp-actions">
+            <span class="round green"><svg><use href="#i-play"/></svg></span>
+            <span class="round"><svg><use href="#i-shuffle"/></svg></span>
+            <span class="round"><svg><use href="#i-down"/></svg></span>
+          </div>
+          <ol class="cp-list" id="cpList"></ol>
+          <div class="mini" id="mini">
+            <span class="mini-cover" id="miniCover"></span>
+            <div class="mini-text"><b id="miniTitle">Nothing playing</b><span id="miniArtist">Tap a song</span></div>
+            <span class="mini-btn"><svg><use href="#i-pause"/></svg></span>
+            <span class="mini-bar"><i id="miniBar"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GETTING STARTED -->
+<section class="start" id="start" aria-labelledby="start-title">
+  <div class="section-head">
+    <h2 id="start-title" class="h2">From chat to queue in four steps</h2>
+    <p>Relay signs in to your own Telegram account. Nothing is uploaded anywhere else: your music and films stay in your chats and Relay reads them from there.</p>
+  </div>
+  <div class="split">
+    <ol class="steps" role="tablist" aria-label="Setup steps">
+      <li><button role="tab" aria-selected="true" data-screen="signin" id="st-1" aria-controls="phone-start">
+        <span class="step-n">1</span>
+        <span class="step-t"><b>Sign in with Telegram</b><span>Use your phone number, or scan a QR code with Telegram on another device. If Telegram ever turns away the app's keys, Relay lets you enter your own.</span></span>
+      </button></li>
+      <li><button role="tab" aria-selected="false" data-screen="sources" id="st-2" aria-controls="phone-start">
+        <span class="step-n">2</span>
+        <span class="step-t"><b>Choose your sources</b><span>Pick the Telegram folders and chats Relay should read from: a channel you follow, a group of friends, your Saved Messages.</span></span>
+      </button></li>
+      <li><button role="tab" aria-selected="false" data-screen="home" id="st-3" aria-controls="phone-start">
+        <span class="step-n">3</span>
+        <span class="step-t"><b>Relay builds your library</b><span>Audio becomes songs with artists, mixes, languages and moods; videos become films and series. Media from chats that restrict saving, and self-destructing media, are left alone.</span></span>
+      </button></li>
+      <li><button role="tab" aria-selected="false" data-screen="nowplaying" id="st-4" aria-controls="phone-start">
+        <span class="step-n">4</span>
+        <span class="step-t"><b>Press play</b><span>Playback starts while the file downloads. Played songs stay cached, so they replay without downloading again.</span></span>
+      </button></li>
+    </ol>
+    <div class="phone-col">
+      <div class="phone" id="phone-start" role="tabpanel" aria-live="polite"><div class="phone-screen" data-mount></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC FEATURES -->
+<section class="features" id="features" aria-labelledby="feat-title">
+  <div class="section-head">
+    <h2 id="feat-title" class="h2">What Relay does with music</h2>
+    <p>Everything here is in the Android app today. Pick a group to see what's in it.</p>
+  </div>
+  <div class="split">
+    <div class="queue-list" id="featTabs">
+      <div class="queue-detail" id="featDetail" role="region"></div>
+    </div>
+    <div class="phone-col">
+      <div class="phone" id="phone-feat" aria-hidden="true"><div class="phone-screen" data-mount></div></div>
+      <p class="phone-note">Screens redrawn for this page, with sample songs and films.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVIES -->
+<div class="cinema-band">
+<section class="movies" id="movies" aria-labelledby="mv-title">
+  <div class="section-head">
+    <h2 id="mv-title" class="h2">And the films in your chats</h2>
+    <p>The same app has a second side. Tap Movies in the tab bar and Relay turns the videos in your chats into a cinema: films and series with posters, ratings and a proper video player. Tap Music to go back.</p>
+  </div>
+  <div class="split">
+    <div class="reel" role="tablist" aria-label="Movie features" id="reel"></div>
+    <div class="phone-col">
+      <div class="phone phone-modes" id="phone-movies" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="layer" data-layer="music">
+            <div class="scr is-on" data-tpl="home"></div>
+            <div class="tabbar"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-search"/></svg>Search</span><span><svg><use href="#i-lib"/></svg>Your Library</span><span class="mode-tab"><svg><use href="#i-film"/></svg>Movies</span></div>
+          </div>
+          <div class="layer" data-layer="movies" data-mount>
+            <div class="tabbar gold"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-search"/></svg>Search</span><span><svg><use href="#i-plus"/></svg>My List</span><span class="mode-tab"><svg><use href="#i-note"/></svg>Music</span></div>
+          </div>
+        </div>
+      </div>
+      <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false">Switch to Movies</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- USING -->
+<section class="using" id="using" aria-labelledby="using-title">
+  <div class="section-head">
+    <h2 id="using-title" class="h2">Using Relay</h2>
+    <p>Short answers to the things people ask first.</p>
+  </div>
+  <div class="howto" id="howto"></div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms" id="platforms" aria-labelledby="plat-title">
+  <div class="section-head">
+    <h2 id="plat-title" class="h2">Where Relay runs</h2>
+    <p>Relay is on Android now. The library, search, mixes, playlists, lyrics, sign-in and sync code is shared, so the other apps get the same features as they arrive.</p>
+  </div>
+  <ul class="plat-list">
+    <li class="plat now">
+      <div class="plat-name">Android</div>
+      <div class="plat-status">Available now</div>
+      <div class="plat-body">
+        <p>Phones, foldables and tablets, with Android Auto from the phone. Music and Movies, installed as an APK file.</p>
+        <ol class="install">
+          <li>Download the APK onto your phone.</li>
+          <li>Open it and allow installs from that app when Android asks.</li>
+          <li>Open Relay and sign in with Telegram.</li>
+        </ol>
+        <p class="small">If Android refuses to install an update, uninstall the older copy first: test builds can be signed with a different key.</p>
+        <a class="btn" href="downloads/Relay.apk" download>Download the APK</a>
+      </div>
+    </li>
+    <li class="plat later"><div class="plat-name">Windows</div><div class="plat-status">Coming later</div><div class="plat-body"><p>A desktop app with the same library and sync, signed in as its own Telegram device by QR code. Keyboard: Space to play or pause, Ctrl+F to search.</p></div></li>
+    <li class="plat later"><div class="plat-name">Linux</div><div class="plat-status">Coming later</div><div class="plat-body"><p>A desktop build sharing the Windows app's code.</p></div></li>
+    <li class="plat later"><div class="plat-name">Android TV</div><div class="plat-status">Coming later</div><div class="plat-body"><p>Relay on the big screen, for music and films. Until then, the phone can already send songs and films to a TV through a cast app.</p></div></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+  <p>Relay is made by Dote in Kerala. It's a personal project, not a company, and it plays music and films you can already reach in Telegram.</p>
+</footer>
+
+<!-- ============ PHONE SCREENS: MUSIC ============ -->
+
+<template id="scr-signin">
+  <div class="scr scr-signin">
+    <svg class="si-logo"><use href="#i-logo"/></svg>
+    <b class="si-title">Sign in to Telegram</b>
+    <div class="si-qr" aria-hidden="true"></div>
+    <span class="si-sub">Scan with Telegram on another device: Settings, Devices, Link Desktop Device</span>
+    <span class="pill-btn ghost">Use phone number instead</span>
+  </div>
+</template>
+
+<template id="scr-sources">
+  <div class="scr">
+    <div class="bar-title">Music sources</div>
+    <p class="scr-sub">Relay reads songs from these.</p>
+    <div class="label-row">Folders</div>
+    <div class="check on"><span class="ava c2">♪</span><span>Music</span><i></i></div>
+    <div class="label-row">Chats</div>
+    <div class="check on"><span class="ava c1">RT</span><span>Road trip tapes</span><i></i></div>
+    <div class="check on"><span class="ava c4">IM</span><span>Indie Malayalam</span><i></i></div>
+    <div class="check"><span class="ava c3">PS</span><span>Podcasts</span><i></i></div>
+    <div class="check on"><span class="ava c5">SM</span><span>Saved Messages</span><i></i></div>
+    <div class="check"><span class="ava c6">WK</span><span>Work</span><i></i></div>
+  </div>
+</template>
+
+<template id="scr-home">
+  <div class="scr scr-home">
+    <div class="bar-title">Good evening</div>
+    <div class="chips"><span class="chip on">All</span><span class="chip">Mixes</span><span class="chip">Artists</span></div>
+    <div class="tiles">
+      <span class="tile"><i class="liked"></i>Liked Songs</span>
+      <span class="tile"><i class="g1"></i>Road trip tapes</span>
+      <span class="tile"><i class="g2"></i>Daily Mix 1</span>
+      <span class="tile"><i class="g3"></i>Harbour Lights</span>
+      <span class="tile"><i class="g4"></i>Malayalam</span>
+      <span class="tile"><i class="g5"></i>Late night</span>
+    </div>
+    <div class="shelf-t">Jump back in</div>
+    <div class="shelf">
+      <span class="card"><i class="g3"></i>Slow Ferry</span>
+      <span class="card"><i class="g1"></i>Night Bus to Kochi</span>
+      <span class="card"><i class="g5"></i>Paper Lanterns</span>
+    </div>
+    <div class="shelf-t">Your Daily Mixes</div>
+    <div class="shelf">
+      <span class="card mix"><i class="g2"><em style="background:#1ED760">Daily Mix 1</em></i>The Backwaters, Vellam</span>
+      <span class="card mix"><i class="g4"><em style="background:#F7E04B">Daily Mix 2</em></i>Lumen Kid, Anu</span>
+      <span class="card mix"><i class="g6"><em style="background:#FF6437">Daily Mix 3</em></i>Harbour Lights</span>
+    </div>
+  </div>
+</template>
+
+<template id="scr-nowplaying">
+  <div class="scr scr-np">
+    <div class="np-top"><small>Playing from chat</small><b>Road trip tapes</b></div>
+    <div class="np-cover g1"></div>
+    <div class="np-meta">
+      <div><b>Night Bus to Kochi</b><span>The Backwaters</span></div>
+      <svg class="np-like"><use href="#i-heart"/></svg>
+    </div>
+    <div class="np-seek"><i></i></div>
+    <div class="np-times"><span>1:12</span><span>3:41</span></div>
+    <div class="np-ctl">
+      <svg class="sm green"><use href="#i-spark"/></svg>
+      <svg><use href="#i-prev"/></svg>
+      <span class="np-play"><svg><use href="#i-pause"/></svg></span>
+      <svg><use href="#i-next"/></svg>
+      <span class="np-moon">☾</span>
+    </div>
+    <div class="np-lyrics">
+      <small>Lyrics</small>
+      <p class="past">the last bus leaves at ten</p>
+      <p class="now">windows down, the river in the dark</p>
+      <p>we sing the same line again</p>
+    </div>
+  </div>
+</template>
+
+<template id="scr-shuffle">
+  <div class="scr">
+    <div class="bar-title">Queue</div>
+    <p class="scr-sub"><svg class="ico green"><use href="#i-spark"/></svg> Smart Shuffle is on</p>
+    <div class="row"><i class="g1"></i><div><b class="green">Night Bus to Kochi</b><span>The Backwaters</span></div></div>
+    <div class="row"><i class="g3"></i><div><b>Slow Ferry</b><span>Harbour Lights</span></div></div>
+    <div class="row"><i class="g4"></i><div><b>Monsoon Static</b><span>Anu &amp; the Tides</span></div></div>
+    <div class="row rec"><i class="g6"></i><div><b>Coconut Wireless</b><span><svg class="ico green"><use href="#i-spark"/></svg> Recommended</span></div><span class="add">+</span><span class="hide">−</span></div>
+    <div class="row"><i class="g5"></i><div><b>Paper Lanterns</b><span>Lumen Kid</span></div></div>
+    <div class="row"><i class="g2"></i><div><b>Tea Stall Radio</b><span>Vellam</span></div></div>
+    <div class="row"><i class="g1"></i><div><b>Last Ferry Home</b><span>The Backwaters</span></div></div>
+    <div class="row rec"><i class="g3"></i><div><b>Backwater Hum</b><span><svg class="ico green"><use href="#i-spark"/></svg> Recommended</span></div><span class="add">+</span><span class="hide">−</span></div>
+    <span class="pill-btn ghost sm">Refresh</span>
+  </div>
+</template>
+
+<template id="scr-sleep">
+  <div class="scr scr-dim">
+    <div class="np-cover g1 faded"></div>
+    <div class="sheet">
+      <b>Sleep timer</b>
+      <ul class="opts">
+        <li>5 minutes</li><li>10 minutes</li><li>15 minutes</li><li>30 minutes</li><li>45 minutes</li><li>1 hour</li>
+        <li class="on">End of this song</li><li>Custom…</li>
+      </ul>
+      <div class="sheet-sep"></div>
+      <b>Playback speed</b>
+      <div class="speeds"><span>0.5×</span><span>0.75×</span><span class="on">1×</span><span>1.25×</span><span>1.5×</span><span>2×</span></div>
+      <small>Remembered for this chat</small>
+    </div>
+  </div>
+</template>
+
+<template id="scr-sound">
+  <div class="scr">
+    <div class="bar-title">Sound</div>
+    <div class="chips"><span class="chip">Flat</span><span class="chip on">Custom</span><span class="chip">Rock</span><span class="chip">Pop</span></div>
+    <div class="eq">
+      <span style="--h:62%"><i></i><em>60</em></span><span style="--h:70%"><i></i><em>230</em></span><span style="--h:48%"><i></i><em>910</em></span><span style="--h:40%"><i></i><em>3.6k</em></span><span style="--h:56%"><i></i><em>14k</em></span>
+    </div>
+    <div class="set"><span>Bass boost</span><div class="slider" style="--v:40%"></div></div>
+    <div class="set"><span>Volume levelling</span><span class="switch on"></span></div>
+    <div class="set"><span>Fade between songs</span><span class="val">6 s</span></div>
+    <div class="set"><span>Skip silence</span><span class="switch"></span></div>
+  </div>
+</template>
+
+<template id="scr-downloads">
+  <div class="scr">
+    <div class="list-head"><i class="liked big"></i><div><b>Liked Songs</b><span>128 songs</span></div></div>
+    <div class="set"><span>Download</span><span class="switch on"></span></div>
+    <div class="row"><i class="g1"></i><div><b>Night Bus to Kochi</b><span><svg class="ico green"><use href="#i-down"/></svg> The Backwaters</span></div></div>
+    <div class="row"><i class="g3"></i><div><b>Slow Ferry</b><span><svg class="ico green"><use href="#i-down"/></svg> Harbour Lights</span></div></div>
+    <div class="row"><i class="g4"></i><div><b>Monsoon Static</b><span class="dl">downloading 64%</span></div></div>
+    <div class="row"><i class="g5"></i><div><b>Paper Lanterns</b><span>waiting for Wi-Fi</span></div></div>
+    <div class="row"><i class="g2"></i><div><b>Tea Stall Radio</b><span>waiting for Wi-Fi</span></div></div>
+  </div>
+</template>
+
+<template id="scr-stats">
+  <div class="scr scr-stats">
+    <div class="stats-head">
+      <div class="bar-title">Your stats</div>
+      <div class="chips"><span class="chip on">This month</span><span class="chip">Last month</span><span class="chip">This year</span></div>
+      <div class="big-num">1,284<small>minutes listened</small></div>
+    </div>
+    <div class="shelf-t">Top artists</div>
+    <div class="row"><b class="rank">1</b><i class="g1 round-i"></i><div><b>The Backwaters</b><span>212 plays</span></div></div>
+    <div class="row"><b class="rank">2</b><i class="g3 round-i"></i><div><b>Harbour Lights</b><span>146 plays</span></div></div>
+    <div class="row"><b class="rank">3</b><i class="g5 round-i"></i><div><b>Lumen Kid</b><span>97 plays</span></div></div>
+    <div class="shelf-t">Time of day</div>
+    <div class="tod" aria-hidden="true"></div>
+  </div>
+</template>
+
+<template id="scr-connect">
+  <div class="scr scr-dim">
+    <div class="np-cover g1 faded"></div>
+    <div class="sheet">
+      <b>Connect</b>
+      <small>This phone</small>
+      <ul class="outs">
+        <li>Phone speaker</li><li class="on">Bluetooth: car stereo</li><li>Wired headphones</li><li>USB audio</li>
+      </ul>
+      <small>Other Relay devices</small>
+      <ul class="outs"><li>Pixel tablet</li></ul>
+      <small>Send to a screen</small>
+      <ul class="outs"><li>TV or speaker</li></ul>
+    </div>
+  </div>
+</template>
+
+<template id="scr-sync">
+  <div class="scr">
+    <div class="bar-title">Settings</div>
+    <div class="label-row">Sync</div>
+    <div class="set"><span>Sync likes, playlists and follows</span><span class="switch on"></span></div>
+    <p class="scr-sub">Kept in your Saved Messages, so every Relay signed in to this account sees the same.</p>
+    <div class="label-row">Playlists</div>
+    <div class="set"><span>Import from CSV</span><span class="val">Exportify, TuneMyMusic</span></div>
+    <div class="set"><span>Share a playlist as CSV</span><span class="val"></span></div>
+    <div class="label-row">Privacy</div>
+    <div class="set"><span>Clear listening history</span><span class="val"></span></div>
+    <div class="set"><span>Sign out</span><span class="val"></span></div>
+  </div>
+</template>
+
+<!-- ============ PHONE SCREENS: MOVIES ============ -->
+
+<template id="scr-movies">
+  <div class="scr scr-movies">
+    <div class="mv-hero"><div><small>Featured</small><b>The Long Monsoon</b><span>2024 · 2h 4m · Drama</span></div><span class="pill-btn white"><svg class="ico"><use href="#i-play"/></svg> Play</span></div>
+    <div class="shelf-t">Continue watching</div>
+    <div class="posters"><i class="p1"><em style="width:62%"></em></i><i class="p2"><em style="width:20%"></em></i><i class="p3"><em style="width:85%"></em></i></div>
+    <div class="shelf-t">From Cinema Club</div>
+    <div class="posters"><i class="p4"></i><i class="p5"></i><i class="p6"></i></div>
+  </div>
+</template>
+
+<template id="scr-mv-details">
+  <div class="scr scr-movies">
+    <div class="mv-back p3"></div>
+    <div class="mv-det">
+      <b class="mv-title">The Long Monsoon</b>
+      <span class="mv-sub">2024 · 2h 4m · Drama</span>
+      <div class="ratings"><span style="background:#F5C518;color:#000">IMDb 7.8</span><span style="background:#FA320A">RT 91%</span><span style="background:#66CC33;color:#000">MC 74</span></div>
+      <span class="pill-btn white wide"><svg class="ico"><use href="#i-play"/></svg> Play</span>
+      <p class="mv-plot">A ferry pilot and his estranged daughter wait out a week of rain in a river town that is slowly going under.</p>
+      <div class="mv-actions"><span><svg><use href="#i-plus"/></svg>My List</span><span><svg><use href="#i-down"/></svg>Download</span><span><svg><use href="#i-search"/></svg>Wrong match</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="scr-mv-player">
+  <div class="scr scr-player">
+    <div class="pl-top"><b>Backwater Diaries</b><span>S1 · E3 · The Night Ferry</span></div>
+    <div class="pl-frame p2"><span class="pl-sub">I told you the river keeps its own time.</span></div>
+    <div class="pl-seek"><i class="intro"></i><i class="done"></i></div>
+    <div class="pl-times"><span>41:08</span><span>-3:12</span></div>
+    <div class="pl-ctl"><span>⟲ 10</span><span class="pl-play"><svg><use href="#i-pause"/></svg></span><span>10 ⟳</span></div>
+    <div class="pl-chips"><span>Subtitles</span><span>Speed</span><span>VLC</span><span>Cast</span></div>
+    <div class="pl-next"><i class="p5"></i><div><small>Next episode in 5</small><b>E4 · High Water</b></div></div>
+  </div>
+</template>
+
+<template id="scr-mv-viewers">
+  <div class="scr scr-viewers">
+    <b class="wv-title">Who's watching?</b>
+    <div class="viewers">
+      <span><i style="background:#4FC3F7">D</i>Dote</span>
+      <span><i style="background:#FF8A65">A</i>Amma</span>
+      <span><i style="background:#BA68C8">K</i>Kids</span>
+      <span><i class="add-v"><svg><use href="#i-plus"/></svg></i>Add</span>
+    </div>
+    <p class="wv-sub">Each viewer has their own Continue watching, My List and watched films.</p>
+  </div>
+</template>
+
+<template id="scr-mv-settings">
+  <div class="scr scr-movies scr-mvset">
+    <div class="bar-title">Movie settings</div>
+    <div class="set col"><span>Smart downloads</span><small>On Wi-Fi, downloads the next episode while you watch, and deletes downloaded episodes once you finish them</small><span class="switch gold on"></span></div>
+    <div class="set col"><span>Sync watching now</span><small>Resume films where you stopped on your other devices, through your Saved Messages</small></div>
+    <div class="set col"><span>Viewers</span><small>3 viewers, each with their own Continue watching and My List</small></div>
+    <div class="set col"><span>Find movies again</span><small>Re-reads your movie sources</small></div>
+    <div class="set col"><span>Music settings</span><small>Sound, downloads, sync and sign out live on the music side</small></div>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>

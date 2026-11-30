@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Relay" parent="android:Theme.Material.NoActionBar">
+        <!-- Black, like the entry animation, so the first frame matches it. -->
+        <item name="android:windowBackground">@color/relay_ink</item>
+        <item name="android:colorAccent">#1ED760</item>
+    </style>
+    <color name="relay_ink">#FF000000</color>
+</resources>

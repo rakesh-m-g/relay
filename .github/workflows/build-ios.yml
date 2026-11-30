@@ -1,0 +1,36 @@
+name: Build iOS
+
+# iPhone code can only be compiled on a Mac, so this runs on GitHub's macOS machines.
+# It compiles Relay's shared code and the iPhone pieces for iOS, runs their tests in the
+# iPhone simulator, and builds the RelayKit framework the Xcode app uses.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Cache Kotlin/Native
+        uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('build.gradle.kts', 'ios/build.gradle.kts') }}
+      - name: Test shared code in the iPhone simulator
+        run: |
+          chmod +x gradlew
+          ./gradlew :ios:iosSimulatorArm64Test --stacktrace
+      - name: Build RelayKit for iPhone
+        run: ./gradlew :ios:linkReleaseFrameworkIosArm64 --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-test-reports
+          path: ios/build/reports/tests/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Relay</string>
+    <!-- App icon shortcuts (long-press the icon). -->
+    <string name="shortcut_liked">Liked Songs</string>
+    <string name="shortcut_smart">Smart Shuffle likes</string>
+    <string name="shortcut_smart_long">Smart Shuffle my Liked Songs</string>
+    <string name="shortcut_downloads">Downloads</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_stats">Your stats</string>
+    <string name="shortcut_stats_long">Your listening stats</string>
+    <!-- Quick Settings tiles. -->
+    <string name="tile_play">Relay play/pause</string>
+    <string name="tile_next">Relay next song</string>
+</resources>

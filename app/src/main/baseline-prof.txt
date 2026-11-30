@@ -1,0 +1,6 @@
+# Startup and scrolling profile for Relay's own code.
+# Android compiles everything listed here ahead of time, at install, so Home scrolls at full speed
+# from the first launch instead of running interpreted until the phone's idle-time compile.
+# Compose, Media3 and the other libraries ship their own profiles, which are merged in.
+HSPLcom/dote/relay/**;->**(**)**
+Lcom/dote/relay/**;
