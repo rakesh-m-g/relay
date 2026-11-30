@@ -20,13 +20,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      # GitHub's Ubuntu machines come with the Android SDK; add the platform Relay compiles against.
-      - name: Install Android platform 37
-        run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          # "yes" is cut off once the licences are accepted, which strict shells count as a failure.
-          (yes | "$SDKMANAGER" --licenses > /dev/null) || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0"
+      # GitHub's Ubuntu machines come with the Android SDK and its licences accepted; Gradle
+      # downloads platform 37 and the build tools by itself when they are missing.
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests
         run: |
