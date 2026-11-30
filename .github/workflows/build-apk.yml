@@ -24,15 +24,20 @@ jobs:
       - name: Install Android platform 37
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null
+          # "yes" is cut off once the licences are accepted, which strict shells count as a failure.
+          (yes | "$SDKMANAGER" --licenses > /dev/null) || true
           "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest --stacktrace
+          ./gradlew :app:testDebugUnitTest --stacktrace 2>&1 | tee -a gradle.log
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew :app:assembleDebug --stacktrace 2>&1 | tee -a gradle.log
+      # Logs need a GitHub sign-in to read; annotations don't, so the first errors are copied there.
+      - name: Show errors as annotations
+        if: failure()
+        run: grep -E "^e: |FAILED|What went wrong|Exception|error:" -A3 gradle.log 2>/dev/null | head -40 | while IFS= read -r line; do echo "::error::$line"; done
       - uses: actions/upload-artifact@v4
         with:
           name: Relay-debug-apk
